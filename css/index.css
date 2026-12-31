@@ -29,6 +29,89 @@ body {
     margin-bottom: 15px;
     border-radius: 0 5px 5px 0;
 }
+
+/* Shared cards: key facts first, supporting references below. */
+.fluid-card, .detail-card {
+    background: #fff;
+    border: 1px solid #dce5ee;
+    border-top: 3px solid #0066cc;
+    border-radius: 10px;
+    padding: 20px;
+}
+.fluid-card h4, .detail-card h4 { margin: 0 0 18px; font-size: 1.35rem; font-weight: 700; }
+.fluid-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.fluid-summary-single { grid-template-columns: minmax(0, 1fr); }
+.fluid-fact { padding: 14px 12px; background: #eef5fc; border-radius: 8px; }
+.fluid-fact dt { margin-bottom: 5px; color: #42566d; font-size: .8rem; font-weight: 600; }
+.fluid-fact dd { margin: 0; color: #004c99; font-size: 1.65rem; font-weight: 700; line-height: 1.25; }
+.fluid-fact dd small { font-size: .85rem; font-weight: 600; }
+.fluid-fact dd span { display: block; margin-top: 6px; color: #42566d; font-size: .78rem; font-weight: 400; line-height: 1.45; }
+.fluid-fact dd.fluid-fact-text { font-size: 1rem; line-height: 1.5; }
+.fluid-card .fluid-note, .detail-card .fluid-note { margin: 10px 0 0; color: #59636e; font-size: .8rem; }
+.fluid-section { margin-top: 20px; }
+.fluid-section h5 { margin: 0 0 10px; color: #42566d; font-size: .85rem; font-weight: 700; }
+.fluid-specifications { margin: 0; padding: 0; list-style: none; }
+.fluid-specifications li { padding: 9px 11px; border-left: 2px solid #bad5ef; background: #f7f9fc; font-size: .83rem; line-height: 1.6; }
+.fluid-specifications li + li { margin-top: 6px; }
+.fluid-specifications-parameters li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fluid-spec-parameter { padding: 2px 7px; border: 1px solid #dce5ee; border-radius: 4px; background: #fff; color: #34465a; font-weight: 600; white-space: nowrap; }
+.fluid-spec-label { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 700; vertical-align: baseline; white-space: nowrap; }
+.fluid-spec-label-older { background: #e9edf2; color: #4b5563; }
+.fluid-spec-label-newer { background: #e6f4ea; color: #24633b; }
+.fluid-products { margin: 0; }
+.fluid-products > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid #e9edf2; }
+.fluid-products > div:first-child { padding-top: 0; }
+.fluid-products dt { padding-top: 3px; font-size: .8rem; font-weight: 600; }
+.fluid-products dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.fluid-products dd span { padding: 3px 7px; border-radius: 4px; background: #f0f3f7; color: #34465a; font-family: monospace; font-size: .8rem; white-space: nowrap; }
+.fluid-products dd small { flex-basis: 100%; color: #59636e; font-size: .75rem; line-height: 1.8; }
+.fluid-products dd small span { display: inline-block; }
+.fluid-products dd small.fluid-product-note-inline { flex-basis: auto; align-self: center; white-space: nowrap; }
+.fluid-brands { margin: 0; padding: 0; list-style: none; }
+.fluid-brands li { padding: 10px 0; border-bottom: 1px solid #e9edf2; }
+.fluid-brands li:first-child { padding-top: 0; }
+.fluid-brands li:last-child { padding-bottom: 0; border-bottom: 0; }
+.fluid-brands strong { display: block; font-size: .88rem; font-weight: 600; line-height: 1.5; }
+.fluid-brands span { display: block; margin-top: 3px; color: #59636e; font-size: .78rem; }
+.fluid-description { margin: 0; color: #59636e; font-size: .83rem; line-height: 1.65; }
+.fluid-reference { margin: 18px 0 0; padding: 12px; border: 1px solid #e9edf2; border-radius: 8px; background: #f7f9fc; text-align: center; }
+.fluid-reference img { border-radius: 4px; }
+.fluid-reference figcaption { margin-top: 8px; color: #59636e; font-size: .75rem; }
+.fluid-caution { margin: 20px 0 0; padding: 10px 12px; border: 1px solid #eddaad; border-radius: 8px; background: #fff7e6; color: #79510c; font-size: .83rem; }
+@media (max-width: 575.98px) {
+    .fluid-card, .detail-card { padding: 16px; }
+    .fluid-summary { gap: 8px; }
+    .fluid-fact { padding: 12px 10px; }
+    .fluid-fact dd { font-size: 1.45rem; }
+}
+
+
+/* Vehicle details use the same cards and fact tiles as Fluids. */
+.detail-card { min-width: 0; }
+.vehicle-heading-with-icon { display: flex; align-items: center; gap: 9px; }
+.vehicle-heading-icon { flex: 0 0 auto; width: 28px; height: 28px; color: #0066cc; }
+.vehicle-detail-lead { margin: 0 0 16px; color: #34465a; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.fluid-fact dd.vehicle-range { font-size: 1.25rem; line-height: 1.5; }
+.vehicle-data { margin: 0; }
+.vehicle-data-spaced { margin-top: 16px; }
+.vehicle-data > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid #e9edf2; }
+.vehicle-data > div:first-child { padding-top: 0; }
+.vehicle-data > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.vehicle-data dt { color: #42566d; font-size: .8rem; font-weight: 600; }
+.vehicle-data dd { min-width: 0; margin: 0; color: #34465a; font-size: .85rem; overflow-wrap: anywhere; }
+.vehicle-data dd small { display: block; margin-top: 5px; color: #59636e; font-size: .78rem; line-height: 1.5; }
+.vehicle-unit { color: #59636e; white-space: nowrap; }
+.vehicle-timeline { margin: 0; padding: 0; list-style: none; }
+.vehicle-timeline li { position: relative; display: flex; align-items: baseline; gap: 12px; margin-left: 5px; padding: 0 0 16px 20px; border-left: 2px solid #dce5ee; }
+.vehicle-timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.vehicle-timeline li::before { content: ""; position: absolute; top: 4px; left: -6px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #0066cc; }
+.vehicle-timeline time { flex: 0 0 84px; color: #59636e; font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vehicle-timeline strong { display: block; color: #34465a; font-size: .88rem; font-weight: 600; }
+
+@media (max-width: 399.98px) {
+    .detail-card .fluid-summary { grid-template-columns: minmax(0, 1fr); }
+}
+
 .filter-box {
     background-color: #fffaf0;
     padding: 15px;

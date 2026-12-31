@@ -3,27 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Robots -->
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, notranslate, noimageindex, noodp, noydir">
-    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-    <meta name="bingbot" content="noindex, nofollow, noarchive">
-    <meta name="ia_archiver" content="noindex, nofollow">
-
-    <!-- Referrer & Framing -->
+    <meta name="robots" content="noindex, nofollow, nosnippet, noimageindex">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="frame-ancestors 'none'">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none';
+                script-src 'self' https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com;
+                style-src 'self' https://stackpath.bootstrapcdn.com;
+                img-src 'self' data:;
+                base-uri 'none';
+                form-action 'none'">
 
-    <!-- Empty social previews -->
-    <meta property="og:title" content="">
-    <meta property="og:description" content="">
-    <meta property="og:image" content="">
-
-    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-
-    <title>Jeep Compass Trailhawk</title>
+    <title>Jeep</title>
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
@@ -37,7 +27,7 @@
             </div>
             
             <div class="card-body">
-                <ul class="nav nav-tabs vehicle-tabs" id="myTab" role="tablist" aria-label="Vehicle sections" aria-describedby="navigation-hint">
+                <ul class="nav nav-tabs vehicle-tabs" id="myTab" role="tablist" aria-label="Vehicle sections">
                     <li class="nav-item">
                         <a class="nav-link active" id="services-tab" data-toggle="tab" href="#services" role="tab" aria-controls="services" aria-selected="true">Services</a>
                     </li>
@@ -99,71 +89,227 @@
                     <div class="tab-pane fade" id="fluids" role="tabpanel" aria-labelledby="fluids-tab" tabindex="0">
                         <div class="row">
                             <div class="col-md-6">
-                                <div class="spec-box">
+                                <div class="spec-box fluid-card">
                                     <h4>Engine Oil</h4>
-                                    <p><strong>Capacity:</strong> 5.2 liters (with filter replacement)</p>
-                                    <ul>
-                                        <li>5.3 - 5.4 liters</li>
-                                    </ul>
-                                    <p><strong>Type:</strong> Synthetic 0W-20</p>
-                                    <p><strong>Specification:</strong> MS-6395, API SN, ILSAC GF-5, SAE 0W-20</p>
-                                    <p><strong>Specification:</strong> MS-6395, API SP, ILSAC GF-6A, SAE 0W-20</p>
-                                    <p>Mopar MaxPro SAE 0W-20 : 68218950AB, 68523994AA</p>
-                                    <p>Mopar MaxPro SAE 5W-20 : 68218890AB</p>
-                                    <p>Mopar MaxPro SAE 5W-30 : 68218920AB</p>
-                                    <p><strong>Recommended Brands:</strong></p>
-                                    <ul>
-                                        <li><b>Pennzoil Ultra Platinum 0W-20</b> лучший вариант</li>
-                                        <li><b>Pennzoil Platinum 0W-20</b> очень хороший вариант</li>
-                                        <li><b>Liqui Moly Special Tec AA 0W-20</b> хороший вариант</li>
-                                        <li><b>Ravenol DFE 0W‑20</b></li>
-                                    </ul>
-                                    <p><strong>First Change:</strong> 16,700 miles (~27,000 km)</p>
+
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Oil type</dt>
+                                            <dd>0W-20 <span>Synthetic</span></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Capacity</dt>
+                                            <dd>5.2 <small>liters</small><span>With filter replacement</span></dd>
+                                        </div>
+                                    </dl>
+                                    <p class="fluid-note"><strong>In practice:</strong> 5.3–5.4 liters</p>
+
+                                    <section class="fluid-section" aria-labelledby="fluid-specifications-title">
+                                        <h5 id="fluid-specifications-title">Specifications</h5>
+                                        <ul class="fluid-specifications fluid-specifications-parameters">
+                                            <li>
+                                                <span class="fluid-spec-parameter">MS-6395</span>
+                                                <span class="fluid-spec-parameter">API SN</span>
+                                                <span class="fluid-spec-parameter">ILSAC GF-5</span>
+                                                <span class="fluid-spec-parameter">SAE 0W-20</span>
+                                                <span class="fluid-spec-label fluid-spec-label-older">Older</span>
+                                            </li>
+                                            <li>
+                                                <span class="fluid-spec-parameter">MS-6395</span>
+                                                <span class="fluid-spec-parameter">API SP</span>
+                                                <span class="fluid-spec-parameter">ILSAC GF-6A</span>
+                                                <span class="fluid-spec-parameter">SAE 0W-20</span>
+                                                <span class="fluid-spec-label fluid-spec-label-newer">Newer</span>
+                                            </li>
+                                        </ul>
+                                    </section>
+
+                                    <section class="fluid-section" aria-labelledby="fluid-products-title">
+                                        <h5 id="fluid-products-title">Mopar MaxPro references</h5>
+                                        <dl class="fluid-products">
+                                            <div>
+                                                <dt>SAE 0W-20</dt>
+                                                <dd><span>68218950AB</span><span>68523994AA</span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>SAE 5W-20</dt>
+                                                <dd><span>68218890AB</span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>SAE 5W-30</dt>
+                                                <dd><span>68218920AB</span></dd>
+                                            </div>
+                                        </dl>
+                                    </section>
+
+                                    <section class="fluid-section" aria-labelledby="fluid-brands-title">
+                                        <h5 id="fluid-brands-title">Recommended brands</h5>
+                                        <ul class="fluid-brands">
+                                            <li><strong>Pennzoil Ultra Platinum 0W-20</strong><span lang="ru">лучший вариант</span></li>
+                                            <li><strong>Pennzoil Platinum 0W-20</strong><span lang="ru">очень хороший вариант</span></li>
+                                            <li><strong>Liqui Moly Special Tec AA 0W-20</strong><span lang="ru">хороший вариант</span></li>
+                                            <li><strong>Ravenol DFE 0W‑20</strong></li>
+                                        </ul>
+                                    </section>
+
                                 </div>
                                 
-                                <div class="spec-box">
+                                <div class="spec-box fluid-card">
                                     <h4>Coolant / Antifreeze</h4>
-                                    <p><strong>Specification:</strong> Mopar MS.90032 (68048953AB)</p>
-                                    <p><strong>Capacity:</strong> 7.5-8.5 liters</p>
-                                    <p><strong>Type:</strong> G12+ or equivalent</p>
-                                    <p><strong>Recommended Brands:</strong></p>
-                                    <ul>
-                                        <li>Mopar 10 Year/150,000 Mile Formula OAT (Organic Additive Technology)</li>
-                                    </ul>
-                                    <img src="./images/coolant.png" class="image-zoom img-fluid" alt="Coolant"> 
+
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Type</dt>
+                                            <dd>G12+ <span>Or equivalent</span></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Capacity</dt>
+                                            <dd>7.5–8.5 <small>liters</small></dd>
+                                        </div>
+                                    </dl>
+
+                                    <section class="fluid-section" aria-labelledby="coolant-specifications-title">
+                                        <h5 id="coolant-specifications-title">Specification</h5>
+                                        <ul class="fluid-specifications">
+                                            <li>Mopar MS.90032</li>
+                                        </ul>
+                                    </section>
+
+                                    <section class="fluid-section" aria-labelledby="coolant-products-title">
+                                        <h5 id="coolant-products-title">Mopar reference</h5>
+                                        <dl class="fluid-products">
+                                            <div>
+                                                <dt>Coolant</dt>
+                                                <dd><span>68048953AB</span></dd>
+                                            </div>
+                                        </dl>
+                                    </section>
+
+                                    <section class="fluid-section" aria-labelledby="coolant-brands-title">
+                                        <h5 id="coolant-brands-title">Recommended brand</h5>
+                                        <ul class="fluid-brands">
+                                            <li><strong>Mopar 10 Year/150,000 Mile Formula</strong><span>OAT (Organic Additive Technology)</span></li>
+                                        </ul>
+                                    </section>
+
+                                    <figure class="fluid-reference">
+                                        <img src="./images/coolant.png" class="image-zoom img-fluid" alt="Coolant">
+                                        <figcaption>Coolant reference</figcaption>
+                                    </figure>
                                 </div>
                             </div>
                             
                             <div class="col-md-6">
-                                <div class="spec-box">
+                                <div class="spec-box fluid-card">
                                     <h4>Transmission Fluid</h4>
-                                    <p><strong>Specification:</strong> Mopar 8 and 9 Speed ATF</p>
-                                    <p><strong>Code:</strong> 68218925AB</p>
+
+                                    <dl class="fluid-summary fluid-summary-single">
+                                        <div class="fluid-fact">
+                                            <dt>Specification</dt>
+                                            <dd class="fluid-fact-text">Mopar 8 and 9 Speed ATF</dd>
+                                        </div>
+                                    </dl>
+
+                                    <section class="fluid-section" aria-labelledby="transmission-products-title">
+                                        <h5 id="transmission-products-title">Mopar reference</h5>
+                                        <dl class="fluid-products">
+                                            <div>
+                                                <dt>ATF</dt>
+                                                <dd><span>68218925AB</span></dd>
+                                            </div>
+                                        </dl>
+                                    </section>
                                 </div>
                                 
-                                <div class="spec-box">
+                                <div class="spec-box fluid-card">
                                     <h4>Fuel (petrol)</h4>
-                                    <p><b>Tank Capacity: 51</b> liters</p>
-                                    <ul>
-                                        <li>Regular unleaded gasoline (87 octane or higher)</li>
-                                        <li>It be equivalent to 91-<b>92-95</b> RON​</li>
-                                        <li>The color of the fuel itself is usually transparent with a faint yellowish hue and depending on the additives used by different fuel suppliers</li>
-                                    </ul>
+
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Tank capacity</dt>
+                                            <dd>51 <small>liters</small></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Fuel type</dt>
+                                            <dd class="fluid-fact-text">Regular unleaded <span>Gasoline</span></dd>
+                                        </div>
+                                    </dl>
+
+                                    <section class="fluid-section" aria-labelledby="fuel-octane-title">
+                                        <h5 id="fuel-octane-title">Octane rating</h5>
+                                        <ul class="fluid-specifications">
+                                            <li><strong>Manufacturer requirement:</strong> 87 AKI minimum (US rating).</li>
+                                            <li><strong>AI-92 Regular:</strong> suitable when the RON/MON values meet at least 87 AKI.</li>
+                                            <li><strong>AI-95 Premium:</strong> suitable to use, with higher octane than required.</li>
+                                        </ul>
+                                    </section>
                                 </div>
 
-                                <div class="spec-box">
-                                    <img src="./images/oil-size.jpeg" class="image-zoom img-fluid" alt="oil size">
+                                <div class="spec-box fluid-card">
+                                    <h4>Differential / Axle Oil</h4>
+
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Viscosity</dt>
+                                            <dd>75W-90 <span>Synthetic gear oil</span></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Specification</dt>
+                                            <dd>GL-5 <span>API classification</span></dd>
+                                        </div>
+                                    </dl>
+
+                                    <section class="fluid-section" aria-labelledby="axle-mopar-title">
+                                        <h5 id="axle-mopar-title">Mopar — documented choice</h5>
+                                        <ul class="fluid-brands">
+                                            <li><strong>Front · Power Transfer Unit (PTU)</strong><span>Mopar Front Axle/PTU Synthetic Axle Lubricant 75W-90, API GL-5.</span></li>
+                                            <li><strong>Rear · Rear Drive Module (RDM)</strong><span>Mopar Rear Axle/RDM Synthetic Axle Lubricant 75W-90, API GL-5.</span></li>
+                                        </ul>
+                                        <p class="fluid-note">Specified in the <a href="https://vehicleinfo.mopar.com/assets/publications/en-us/Jeep/2021/Compass/P135624_21_MP_OM_EN_USC_DIGITAL.pdf#page=348" target="_blank" rel="noopener noreferrer">2021 owner's manual, page 346</a>.</p>
+                                    </section>
+
+                                    <section class="fluid-section" aria-labelledby="axle-alternatives-title">
+                                        <h5 id="axle-alternatives-title">Market alternatives</h5>
+                                        <ul class="fluid-brands">
+                                            <li><strong><a href="https://www.motul.com/en-GB/products/34200" target="_blank" rel="noopener noreferrer">Motul Gear 300 75W-90</a></strong><span>Synthetic gear oil · API GL-4 / GL-5</span></li>
+                                            <li><strong><a href="https://ravenol.de/en/product/getriebeoel/getriebeoele-fur-schaltgetriebe-und-antriebsachsen/ravenol-vsg-sae-75w-90" target="_blank" rel="noopener noreferrer">Ravenol VSG SAE 75W-90</a></strong><span>Based on fully synthetic components · API GL-4 / GL-5</span></li>
+                                        </ul>
+                                        <p class="fluid-note">These products match the published SAE/API specifications. Confirm suitability for your PTU and RDM before purchase; Jeep-specific approval has not been verified.</p>
+                                    </section>
                                 </div>
 
-                                <div class="spec-box">
+                                <div class="spec-box fluid-card">
                                     <h4>Brake Fluid</h4>
-                                    <p>Change the brake fluid every 2 years</p>
-                                    <ul>
-                                        <li>MOPAR DOT 4 - 04549625AD (04549625GD global/export)</li>
-                                        <li>MOPAR DOT 3 - 04318080AD (04318080GD global/export)​</li>
-                                        <li>Same standards, such as ATE, Bosch, Motul, Castrol or Brembo</li>
-                                        <li>Don't use DOT 5</li>
-                                    </ul>
+
+                                    <dl class="fluid-summary fluid-summary-single">
+                                        <div class="fluid-fact">
+                                            <dt>Change interval</dt>
+                                            <dd>2 <small>years</small></dd>
+                                        </div>
+                                    </dl>
+
+                                    <section class="fluid-section" aria-labelledby="brake-fluid-products-title">
+                                        <h5 id="brake-fluid-products-title">Mopar references</h5>
+                                        <dl class="fluid-products">
+                                            <div>
+                                                <dt>DOT 4</dt>
+                                                <dd><span>04549625AD</span><small>Global/export: <span>04549625GD</span></small></dd>
+                                            </div>
+                                            <div>
+                                                <dt>DOT 3</dt>
+                                                <dd><span>04318080AD</span><small>Global/export: <span>04318080GD</span></small></dd>
+                                            </div>
+                                        </dl>
+                                    </section>
+
+                                    <section class="fluid-section" aria-labelledby="brake-fluid-brands-title">
+                                        <h5 id="brake-fluid-brands-title">Equivalent brands</h5>
+                                        <ul class="fluid-brands">
+                                            <li><strong>ATE, Bosch, Motul, Castrol or Brembo</strong><span>Meeting the same standards</span></li>
+                                        </ul>
+                                    </section>
+
+                                    <p class="fluid-caution"><strong>Do not use DOT 5.</strong></p>
                                 </div>
 
                             </div>
@@ -227,97 +373,144 @@
                     <div class="tab-pane fade" id="specs" role="tabpanel" aria-labelledby="specs-tab" tabindex="0">
                         <div class="row">
                             <div class="col-md-6">
-								<div class="spec-box">
-                                    <h4>History</h4>
-                                    <ul>
-                                        <li>Born - 2020 / 11 / 05 (by vin 2021)</li>
-                                        <li>Dealership - 2020 / 12 / 15</li>
-                                        <li>Sold - 2021 / 06 / 01</li>
-                                        <li>Damaged - 2023 / 02 / 23</li>
-										<li>Detroit, Michigan - 2023 / 04 / 28</li>
-										<li>Gyumri - 2023 / 08 / 15</li>
-                                    </ul>
-                                </div>
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-history-title">
+                                    <h4 id="vehicle-history-title">History</h4>
+                                    <ol class="vehicle-timeline">
+                                        <li><time datetime="2020-11-05">05 Nov 2020</time><strong>Built</strong></li>
+                                        <li><time datetime="2020-12-15">15 Dec 2020</time><strong>Dealership</strong></li>
+                                        <li><time datetime="2021-06-01">01 Jun 2021</time><strong>Sold</strong></li>
+                                        <li><time datetime="2023-02-23">23 Feb 2023</time><strong>Damaged</strong></li>
+                                        <li><time datetime="2023-04-28">28 Apr 2023</time><strong>Detroit, Michigan</strong></li>
+                                        <li><time datetime="2023-08-15">15 Aug 2023</time><strong>Gyumri</strong></li>
+                                    </ol>
+                                </section>
 
-                                <div class="spec-box">
-                                    <h4>Color</h4>
-                                    <ul>
-                                        <li>Diamond Black Crystal Pearlcoat</li>
-                                        <li><b>code:</b> PXJ</li>
-                                        <li><b>name:</b> Brilliant Black</li>
-                                    </ul>
-                                </div>
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-color-title">
+                                    <h4 id="vehicle-color-title">Color</h4>
+                                    <p class="vehicle-detail-lead">Diamond Black Crystal Pearlcoat</p>
+                                    <dl class="vehicle-data">
+                                        <div><dt>Paint code</dt><dd><span class="fluid-spec-parameter">PXJ</span></dd></div>
+                                        <div><dt>Name</dt><dd>Brilliant Black</dd></div>
+                                    </dl>
+                                </section>
 
-                                <div class="spec-box">
-                                    <h4>Weight</h4>
-                                    <p><b>Curb Weight:</b> ~1,725 kg</p>
-                                    <ul>
-                                        <li>Base weight including all fluids (oil, coolant, etc.) but no passengers/cargo.</li>
-                                    </ul>
-                                    <p><b>Gross Vehicle Weight Rating (GVWR):</b> ~2,120 – 2,130 kg</p>
-                                    <ul>
-                                        <li>Max safe weight including passengers, cargo, and accessories.</li>
-                                    </ul>
-                                    <p><b>Weight Distribution:</b> 57% Front / 43% Rear</p>
-                                    <ul>
-                                        <li>Typical for FWD/AWD crossovers (heavier engine & drivetrain up front).</li>
-                                    </ul>
-                                    <p><b>Payload Capacity</b> ≈ GVWR – Curb Weight ≈ <b>395–405</b> kg</p>
-                                </div>
-            
-                                <div class="spec-box">
-                                    <h4>Wiper Blades</h4>
-                                    <ul>
-                                        <li>Driver side: 24 in (600 mm)</li>
-                                        <li>Passenger side: 18 in (450 mm)</li>
-                                        <li>Rear: 10 in (250 mm)</li>
-                                    </ul>
-                                </div>
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-weight-title">
+                                    <h4 id="vehicle-weight-title">Weight</h4>
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Curb weight</dt>
+                                            <dd class="vehicle-range">~1,725 <small>kg</small><span>Including all fluids (oil, coolant, etc.), without passengers or cargo.</span></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Gross vehicle weight rating (GVWR)</dt>
+                                            <dd class="vehicle-range">~2,120–2,130 <small>kg</small><span>Maximum safe weight including passengers, cargo, and accessories.</span></dd>
+                                        </div>
+                                    </dl>
+                                    <dl class="vehicle-data vehicle-data-spaced">
+                                        <div><dt>Weight distribution</dt><dd><strong>57% Front / 43% Rear</strong><small>Typical for FWD/AWD crossovers (heavier engine &amp; drivetrain up front).</small></dd></div>
+                                        <div><dt>Payload capacity</dt><dd><strong>≈395–405 kg</strong><small>≈ GVWR − Curb Weight</small></dd></div>
+                                    </dl>
+                                </section>
 
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-first-oil-title">
+                                    <h4 id="vehicle-first-oil-title">First Oil Change</h4>
+                                    <dl class="fluid-summary fluid-summary-single">
+                                        <div class="fluid-fact">
+                                            <dt>Recorded mileage</dt>
+                                            <dd>16,700 <small>miles</small><span>~27,000 km</span></dd>
+                                        </div>
+                                    </dl>
+                                </section>
+
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-wipers-title">
+                                    <h4 id="vehicle-wipers-title">Wiper Blades</h4>
+                                    <dl class="vehicle-data">
+                                        <div><dt>Driver side</dt><dd><strong>24 in</strong> <span class="vehicle-unit">(600 mm)</span></dd></div>
+                                        <div><dt>Passenger side</dt><dd><strong>18 in</strong> <span class="vehicle-unit">(450 mm)</span></dd></div>
+                                        <div><dt>Rear</dt><dd><strong>10 in</strong> <span class="vehicle-unit">(250 mm)</span></dd></div>
+                                    </dl>
+                                </section>
                             </div>
-                            
-                            <div class="col-md-6">
-                                
-                                <div class="spec-box">
-                                    <h4>Engine Specifications</h4>
-                                    <p><strong>Engine:</strong> 2.4L Tigershark® MultiAir® 2</p>
-                                    <p>Engine Components:</p>
-                                    <ul>
-                                        <li>Valvetrain: DOHC (Dual Overhead Camshaft), 16-valve</li>
-                                        <li>DOHC означает, что каждая головка блока цилиндров имеет два распределительных вала — один для впускных клапанов, а другой для выпускных клапанов.(двойной верхний распредвал), 16 клапанов</li>
-                                        <li>Cylinder Configuration: Inline-4 (I4)</li>
-                                        <li>Bore x Stroke: 88.0 mm × 97.0 mm</li>
-                                        <li>Cooling System: Liquid-Cooled</li>
-                                    </ul>
-                                    <p><strong>Spark Plugs: 4 plugs</strong></p>
-                                    <p>Replacement interval: 100,000 miles (≈160,000 km) for iridium plugs</p>
-                                    <ul>
-                                        <li>Mopar: SP148183AC</li>
-                                        <li>Champion: REC10WMPB4</li>
-                                        <li>NGK alternative: LFR5AIX-11 (Iridium IX)</li>
-                                        <li>NGK LZFR5CI-11</li>
-                                        <li>Champion REC10WMPB4 (iridium)</li>
-                                    </ul>
-                                </div>
 
-                                <div class="spec-box">
-                                    <h4>Transmission Specifications</h4>
-                                    <p><strong>Transmission Code:</strong> 948TE</p>
-                                    <p><strong>Transmission Type:</strong> 9-speed automatic transmission</p>
-                                    <p><strong>Manufacturer:</strong> ZF Friedrichshafen AG</p>
-                                    <p><strong>Features:</strong></p>
-                                    <ul>
-                                        <li><b>Autostick®:</b> Allows manual gear selection.</li>
-                                        <li><b>Engine Oil Cooler:</b> A cooling system to maintain optimal transmission fluid temperature.</li>
-                                        <li><b>Transmission Skid Plate:</b> Protects the transmission from damage when driving on rough or challenging terrain.</li>
-                                    </ul>
-                                    <p><strong>Specifications:</strong></p>
-                                    <ul>
-                                        <li><b>Number of Gears:</b> 9</li>
-                                        <li><b>Drivetrain:</b> Front-wheel drive and all-wheel drive (4X4)</li>
-                                        <li><b>Final Drive Ratio:</b> 4.334</li>
-                                    </ul>
-                                </div>
+                            <div class="col-md-6">
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-engine-title">
+                                    <h4 id="vehicle-engine-title">Engine Specifications</h4>
+                                    <p class="vehicle-detail-lead">2.4L Tigershark® MultiAir® 2</p>
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Valvetrain</dt>
+                                            <dd>DOHC <span>Dual Overhead Camshaft · 16-valve</span></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Cylinder configuration</dt>
+                                            <dd>Inline-4 <span>I4</span></dd>
+                                        </div>
+                                    </dl>
+                                    <dl class="vehicle-data vehicle-data-spaced">
+                                        <div><dt>Bore × stroke</dt><dd>88.0 mm × 97.0 mm</dd></div>
+                                        <div><dt>Cooling system</dt><dd>Liquid-Cooled</dd></div>
+                                    </dl>
+                                    <section class="fluid-section" aria-labelledby="vehicle-dohc-title">
+                                        <h5 id="vehicle-dohc-title">DOHC explained</h5>
+                                        <p class="fluid-description" lang="ru">DOHC означает, что каждая головка блока цилиндров имеет два распределительных вала — один для впускных клапанов, а другой для выпускных клапанов.(двойной верхний распредвал), 16 клапанов</p>
+                                    </section>
+                                </section>
+
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-plugs-title">
+                                    <h4 class="vehicle-heading-with-icon" id="vehicle-plugs-title">
+                                        <svg class="vehicle-heading-icon" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                            <path d="M14 7V3h4v4M12 7h8v10h-8zM12 10h8M12 13h8M10 17h12l3 4-3 3H10l-3-3zM12 24h8v6h-8zM12 27h8M16 30v3M20 30v4h-3" />
+                                        </svg>
+                                        Spark Plugs
+                                    </h4>
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Quantity</dt>
+                                            <dd>4 <span>Plugs</span></dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Replacement interval</dt>
+                                            <dd class="vehicle-range">100,000 <small>miles</small><span>≈160,000 km · For iridium plugs</span></dd>
+                                        </div>
+                                    </dl>
+                                    <section class="fluid-section" aria-labelledby="vehicle-plug-references-title">
+                                        <h5 id="vehicle-plug-references-title">Part references</h5>
+                                        <dl class="fluid-products">
+                                            <div><dt>Mopar</dt><dd><span>SP148183AC</span></dd></div>
+                                            <div><dt>Champion</dt><dd><span>REC10WMPB4</span></dd></div>
+                                            <div><dt>NGK alternative</dt><dd><span>LFR5AIX-11</span><small class="fluid-product-note-inline">Iridium IX</small></dd></div>
+                                            <div><dt>NGK</dt><dd><span>LZFR5CI-11</span></dd></div>
+                                            <div><dt>Champion</dt><dd><span>REC10WMPB4</span><small class="fluid-product-note-inline">Iridium</small></dd></div>
+                                        </dl>
+                                    </section>
+                                </section>
+
+                                <section class="spec-box detail-card" aria-labelledby="vehicle-transmission-title">
+                                    <h4 id="vehicle-transmission-title">Transmission Specifications</h4>
+                                    <dl class="fluid-summary">
+                                        <div class="fluid-fact">
+                                            <dt>Transmission code</dt>
+                                            <dd>948TE</dd>
+                                        </div>
+                                        <div class="fluid-fact">
+                                            <dt>Transmission type</dt>
+                                            <dd>9-speed <span>Automatic transmission · 9 gears</span></dd>
+                                        </div>
+                                    </dl>
+                                    <dl class="vehicle-data vehicle-data-spaced">
+                                        <div><dt>Manufacturer</dt><dd>ZF Friedrichshafen AG</dd></div>
+                                        <div><dt>Drivetrain</dt><dd>Front-wheel drive and all-wheel drive (4X4)</dd></div>
+                                        <div><dt>Final drive ratio</dt><dd>4.334</dd></div>
+                                    </dl>
+                                    <section class="fluid-section" aria-labelledby="vehicle-transmission-features-title">
+                                        <h5 id="vehicle-transmission-features-title">Features</h5>
+                                        <ul class="fluid-brands">
+                                            <li><strong>Autostick®</strong><span>Allows manual gear selection.</span></li>
+                                            <li><strong>Engine Oil Cooler</strong><span>A cooling system to maintain optimal transmission fluid temperature.</span></li>
+                                            <li><strong>Transmission Skid Plate</strong><span>Protects the transmission from damage when driving on rough or challenging terrain.</span></li>
+                                        </ul>
+                                    </section>
+                                </section>
                             </div>
                         </div>
                     </div>
@@ -478,10 +671,6 @@
                                     <ul>
                                         <li>Front: 240 kPa (2.41 bar / 35 psi)</li>
                                         <li>Rear: 220 kPa (2.21 bar / 32 psi)</li>
-                                    </ul>
-                                    <p><b>Winter / Cold Weather Adjustment:</b></p>
-                                    <ul>
-                                        <li>Reduce by ~20 kPa (0.2 bar / 3 psi) for better traction</li>
                                     </ul>
                                 </div>
                                 
