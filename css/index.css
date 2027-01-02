@@ -1,3 +1,15 @@
+/* Consistent emphasis: values, reference codes, specifications, and cautions. */
+:root {
+    --value-color: #07549a;
+    --value-bg: #edf5ff;
+    --code-color: #0f6260;
+    --code-bg: #e8f6f4;
+    --spec-color: #65449b;
+    --spec-bg: #f4effb;
+    --note-color: #80520c;
+    --note-bg: #fff4df;
+}
+
 body {
     background-color: #f5f5f5;
     color: #333;
@@ -30,20 +42,28 @@ body {
     border-radius: 0 5px 5px 0;
 }
 
+.data-value, .data-code { display: inline-block; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+.data-value { background: var(--value-bg); color: var(--value-color); }
+.data-code { background: var(--code-bg); color: var(--code-color); }
+.vehicle-data dd > strong, .load-guide .lg-row b { color: var(--value-color); }
+.vehicle-data .fluid-spec-parameter { background: var(--code-bg); border-color: #b7dcd6; color: var(--code-color); }
+.fluid-note strong { color: var(--note-color); }
+#wheel .spec-box > p > b { color: var(--value-color); }
+
 /* Shared cards: key facts first, supporting references below. */
-.fluid-card, .detail-card {
+.fluid-card, .detail-card, .filter-card, .battery-card, .lights-card, .dimensions-card, .brakes-card, .services-card {
     background: #fff;
     border: 1px solid #dce5ee;
     border-top: 3px solid #0066cc;
     border-radius: 10px;
     padding: 20px;
 }
-.fluid-card h4, .detail-card h4 { margin: 0 0 18px; font-size: 1.35rem; font-weight: 700; }
+.fluid-card h4, .detail-card h4, .filter-card h4, .battery-card h4, .lights-card h4, .dimensions-card h4, .brakes-card h4, .services-card h4 { margin: 0 0 18px; font-size: 1.35rem; font-weight: 700; }
 .fluid-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
 .fluid-summary-single { grid-template-columns: minmax(0, 1fr); }
-.fluid-fact { padding: 14px 12px; background: #eef5fc; border-radius: 8px; }
+.fluid-fact { padding: 14px 12px; border-left: 3px solid #b6d3ee; background: var(--value-bg); border-radius: 8px; }
 .fluid-fact dt { margin-bottom: 5px; color: #42566d; font-size: .8rem; font-weight: 600; }
-.fluid-fact dd { margin: 0; color: #004c99; font-size: 1.65rem; font-weight: 700; line-height: 1.25; }
+.fluid-fact dd { margin: 0; color: var(--value-color); font-size: 1.65rem; font-weight: 700; line-height: 1.25; }
 .fluid-fact dd small { font-size: .85rem; font-weight: 600; }
 .fluid-fact dd span { display: block; margin-top: 6px; color: #42566d; font-size: .78rem; font-weight: 400; line-height: 1.45; }
 .fluid-fact dd.fluid-fact-text { font-size: 1rem; line-height: 1.5; }
@@ -54,7 +74,7 @@ body {
 .fluid-specifications li { padding: 9px 11px; border-left: 2px solid #bad5ef; background: #f7f9fc; font-size: .83rem; line-height: 1.6; }
 .fluid-specifications li + li { margin-top: 6px; }
 .fluid-specifications-parameters li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.fluid-spec-parameter { padding: 2px 7px; border: 1px solid #dce5ee; border-radius: 4px; background: #fff; color: #34465a; font-weight: 600; white-space: nowrap; }
+.fluid-spec-parameter { padding: 2px 7px; border: 1px solid #dacded; border-radius: 4px; background: var(--spec-bg); color: var(--spec-color); font-weight: 600; white-space: nowrap; }
 .fluid-spec-label { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 700; vertical-align: baseline; white-space: nowrap; }
 .fluid-spec-label-older { background: #e9edf2; color: #4b5563; }
 .fluid-spec-label-newer { background: #e6f4ea; color: #24633b; }
@@ -63,7 +83,7 @@ body {
 .fluid-products > div:first-child { padding-top: 0; }
 .fluid-products dt { padding-top: 3px; font-size: .8rem; font-weight: 600; }
 .fluid-products dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
-.fluid-products dd span { padding: 3px 7px; border-radius: 4px; background: #f0f3f7; color: #34465a; font-family: monospace; font-size: .8rem; white-space: nowrap; }
+.fluid-products dd span { padding: 3px 7px; border-radius: 4px; background: var(--code-bg); color: var(--code-color); font-family: monospace; font-size: .8rem; white-space: nowrap; }
 .fluid-products dd small { flex-basis: 100%; color: #59636e; font-size: .75rem; line-height: 1.8; }
 .fluid-products dd small span { display: inline-block; }
 .fluid-products dd small.fluid-product-note-inline { flex-basis: auto; align-self: center; white-space: nowrap; }
@@ -77,9 +97,9 @@ body {
 .fluid-reference { margin: 18px 0 0; padding: 12px; border: 1px solid #e9edf2; border-radius: 8px; background: #f7f9fc; text-align: center; }
 .fluid-reference img { border-radius: 4px; }
 .fluid-reference figcaption { margin-top: 8px; color: #59636e; font-size: .75rem; }
-.fluid-caution { margin: 20px 0 0; padding: 10px 12px; border: 1px solid #eddaad; border-radius: 8px; background: #fff7e6; color: #79510c; font-size: .83rem; }
+.fluid-caution { margin: 20px 0 0; padding: 10px 12px; border: 1px solid #eddaad; border-radius: 8px; background: var(--note-bg); color: var(--note-color); font-size: .83rem; }
 @media (max-width: 575.98px) {
-    .fluid-card, .detail-card { padding: 16px; }
+    .fluid-card, .detail-card, .filter-card, .battery-card, .lights-card, .dimensions-card, .brakes-card, .services-card { padding: 16px; }
     .fluid-summary { gap: 8px; }
     .fluid-fact { padding: 12px 10px; }
     .fluid-fact dd { font-size: 1.45rem; }
@@ -87,7 +107,7 @@ body {
 
 
 /* Vehicle details use the same cards and fact tiles as Fluids. */
-.detail-card { min-width: 0; }
+.detail-card, .battery-card, .lights-card, .dimensions-card, .brakes-card, .services-card { min-width: 0; }
 .vehicle-heading-with-icon { display: flex; align-items: center; gap: 9px; }
 .vehicle-heading-icon { flex: 0 0 auto; width: 28px; height: 28px; color: #0066cc; }
 .vehicle-detail-lead { margin: 0 0 16px; color: #34465a; font-size: 1rem; font-weight: 600; line-height: 1.5; }
@@ -105,25 +125,58 @@ body {
 .vehicle-timeline li { position: relative; display: flex; align-items: baseline; gap: 12px; margin-left: 5px; padding: 0 0 16px 20px; border-left: 2px solid #dce5ee; }
 .vehicle-timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
 .vehicle-timeline li::before { content: ""; position: absolute; top: 4px; left: -6px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #0066cc; }
-.vehicle-timeline time { flex: 0 0 84px; color: #59636e; font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vehicle-timeline time { flex: 0 0 84px; color: var(--value-color); font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vehicle-timeline strong { display: block; color: #34465a; font-size: .88rem; font-weight: 600; }
 
 @media (max-width: 399.98px) {
-    .detail-card .fluid-summary { grid-template-columns: minmax(0, 1fr); }
+    .detail-card .fluid-summary, .battery-card .fluid-summary, .dimensions-card .fluid-summary, .brakes-card .fluid-summary { grid-template-columns: minmax(0, 1fr); }
 }
 
 .filter-box {
-    background-color: #fffaf0;
-    padding: 15px;
-    border-radius: 5px;
+    min-width: 0;
     margin-bottom: 15px;
 }
+
+
+/* Service destinations use full-row links with visible domains. */
+.service-links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.service-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px; border: 1px solid #dce5ee; border-radius: 8px; background: #fff; color: var(--code-color); }
+.service-link-copy { min-width: 0; overflow-wrap: anywhere; }
+.service-link strong { display: block; font-size: .9rem; font-weight: 600; line-height: 1.5; }
+.service-link small { display: block; margin-top: 3px; color: #59636e; font-size: .75rem; line-height: 1.5; }
+.service-link-arrow { display: flex; flex: 0 0 28px; align-items: center; justify-content: center; height: 28px; border-radius: 6px; background: var(--code-bg); color: var(--code-color); font-size: 1.1rem; }
+.service-link:hover { border-color: #9ccfc8; background: var(--code-bg); color: #0a4c4a; text-decoration: none; }
+.service-link:hover strong { text-decoration: underline; }
+.service-link:focus-visible { outline: 3px solid var(--value-color); outline-offset: 2px; color: var(--code-color); text-decoration: none; }
+
+/* Lighting groups keep bulb codes aligned beside bilingual descriptions. */
+.light-list { margin: 0; }
+.light-list > div { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e9edf2; }
+.light-list > div:first-child { padding-top: 0; }
+.light-list > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.light-list dt { color: #34465a; font-size: .85rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.light-list dt small { display: block; margin-top: 4px; color: #59636e; font-size: .75rem; font-weight: 400; line-height: 1.5; }
+.light-list dd { margin: 0; }
+.light-bulb { display: inline-block; padding: 4px 8px; border: 1px solid #b7dcd6; border-radius: 5px; background: var(--code-bg); color: var(--code-color); font-family: monospace; font-size: .8rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+
+
+/* Dimension references retain their full images and open in the shared viewer. */
+.dimensions-gallery { display: grid; gap: 12px; }
+.dimensions-gallery-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dimensions-gallery .fluid-reference { min-width: 0; margin: 0; padding: 8px; }
+.dimensions-card .fluid-reference img { display: block; margin: 0 auto; }
+@media (max-width: 399.98px) {
+    .dimensions-gallery-compact { grid-template-columns: minmax(0, 1fr); }
+}
+
 .brand-logo {
     height: 30px;
     margin-right: 10px;
     margin-bottom: 5px;
 }
 .nav-tabs .nav-link.active {
+    color: var(--value-color);
+    background-color: var(--value-bg);
     font-weight: bold;
     border-bottom: 3px solid #0066cc;
 }
@@ -216,7 +269,7 @@ body.image-viewer-open { overflow: hidden; }
 .tire-guide .tg-types li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #ddd; }
 .tire-guide .tg-types li:last-child { border-bottom: 0; }
 .tire-guide .tg-types small { display: block; color: #777; }
-.tire-guide .tg-badge { flex: none; min-width: 44px; text-align: center; background: #0066cc; color: #fff; font-weight: 600; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
+.tire-guide .tg-badge { flex: none; min-width: 44px; text-align: center; background: var(--code-color); color: #fff; font-weight: 600; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
 .tire-guide .tg-title { margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid #e3e3e3; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; font-weight: 700; color: #0066cc; }
 .tire-guide .tg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tire-guide .tg-tags span { background: #fff; border: 1px solid #d5e3f3; border-radius: 999px; padding: 3px 12px; font-size: .9rem; }
